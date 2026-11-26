@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 from dataclasses import asdict, dataclass
@@ -80,8 +81,20 @@ def classify_text(text: str) -> tuple[str, str]:
 
 def git_change_count(root: Path, relative_file: str) -> int | None:
     try:
+        root_result = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        if root_result.returncode != 0:
+            return None
+        git_root = Path(root_result.stdout.strip()).resolve()
+        root_relative = Path(os.path.relpath(str(root.resolve()), str(git_root)))
+        file_for_git = (root_relative / relative_file).as_posix()
         result = subprocess.run(
-            ["git", "-C", str(root), "log", "--all", "--format=%H", "--", relative_file],
+            ["git", "-C", str(git_root), "log", "--all", "--format=%H", "--", file_for_git],
             capture_output=True,
             text=True,
             timeout=10,

@@ -1,0 +1,67 @@
+[
+  {
+    "file": "payment.py",
+    "line": 2,
+    "evidence": "# TODO: substituir o workaround quando o provedor novo for integrado.",
+    "marker": "TODO",
+    "category": "arquitetura",
+    "category_confidence": "alta",
+    "exposure": "desconhecida",
+    "change_count": null,
+    "priority": "média",
+    "priority_score": 2,
+    "source": "heurística"
+  },
+  {
+    "file": "payment.py",
+    "line": 4,
+    "evidence": "# FIXME: remover retry manual após estabilizar a suíte de testes.",
+    "marker": "FIXME",
+    "category": "testes",
+    "category_confidence": "alta",
+    "exposure": "desconhecida",
+    "change_count": null,
+    "priority": "média",
+    "priority_score": 2,
+    "source": "heurística"
+  },
+  {
+    "file": "pricing.py",
+    "line": 2,
+    "evidence": "# FIXME: regra duplicada em outro serviço; documentar antes de alterar promoções.",
+    "marker": "FIXME",
+    "category": "documentação",
+    "category_confidence": "alta",
+    "exposure": "desconhecida",
+    "change_count": null,
+    "priority": "baixa",
+    "priority_score": 1,
+    "source": "heurística"
+  },
+  {
+    "file": "pricing.py",
+    "line": 3,
+    "evidence": "# TODO: mover a regra para o componente de domínio.",
+    "marker": "TODO",
+    "category": "implementação",
+    "category_confidence": "baixa",
+    "exposure": "desconhecida",
+    "change_count": null,
+    "priority": "baixa",
+    "priority_score": 1,
+    "source": "heurística"
+  },
+  {
+    "file": "reporting.py",
+    "line": 2,
+    "evidence": "# TODO: atualizar biblioteca antiga depois da próxima janela de manutenção.",
+    "marker": "TODO",
+    "category": "dependências",
+    "category_confidence": "alta",
+    "exposure": "desconhecida",
+    "change_count": null,
+    "priority": "baixa",
+    "priority_score": 1,
+    "source": "heurística"
+  }
+]
