@@ -6,10 +6,10 @@
     "marker": "TODO",
     "category": "arquitetura",
     "category_confidence": "alta",
-    "exposure": "desconhecida",
-    "change_count": null,
+    "exposure": "média",
+    "change_count": 2,
     "priority": "média",
-    "priority_score": 2,
+    "priority_score": 3,
     "source": "heurística"
   },
   {
@@ -19,10 +19,10 @@
     "marker": "FIXME",
     "category": "testes",
     "category_confidence": "alta",
-    "exposure": "desconhecida",
-    "change_count": null,
+    "exposure": "média",
+    "change_count": 2,
     "priority": "média",
-    "priority_score": 2,
+    "priority_score": 3,
     "source": "heurística"
   },
   {
@@ -32,10 +32,10 @@
     "marker": "FIXME",
     "category": "documentação",
     "category_confidence": "alta",
-    "exposure": "desconhecida",
-    "change_count": null,
-    "priority": "baixa",
-    "priority_score": 1,
+    "exposure": "média",
+    "change_count": 2,
+    "priority": "média",
+    "priority_score": 2,
     "source": "heurística"
   },
   {
@@ -45,10 +45,10 @@
     "marker": "TODO",
     "category": "implementação",
     "category_confidence": "baixa",
-    "exposure": "desconhecida",
-    "change_count": null,
-    "priority": "baixa",
-    "priority_score": 1,
+    "exposure": "média",
+    "change_count": 2,
+    "priority": "média",
+    "priority_score": 2,
     "source": "heurística"
   },
   {
@@ -58,8 +58,8 @@
     "marker": "TODO",
     "category": "dependências",
     "category_confidence": "alta",
-    "exposure": "desconhecida",
-    "change_count": null,
+    "exposure": "baixa",
+    "change_count": 1,
     "priority": "baixa",
     "priority_score": 1,
     "source": "heurística"
