@@ -7,8 +7,8 @@ Identificação de Dívida Técnica Autoadmitida com classificação e exposiç�
 ## 1. payment.py:2
 
 - **Categoria:** arquitetura (alta)
-- **Prioridade heurística:** média (2/5)
-- **Exposição:** desconhecida (sem histórico alterações)
+- **Prioridade heurística:** média (3/5)
+- **Exposição:** média (2 alterações)
 - **Marcador:** `TODO`
 - **Evidência:** `# TODO: substituir o workaround quando o provedor novo for integrado.`
 - **Fonte da classificação:** heurística
@@ -18,8 +18,8 @@ Identificação de Dívida Técnica Autoadmitida com classificação e exposiç�
 ## 2. payment.py:4
 
 - **Categoria:** testes (alta)
-- **Prioridade heurística:** média (2/5)
-- **Exposição:** desconhecida (sem histórico alterações)
+- **Prioridade heurística:** média (3/5)
+- **Exposição:** média (2 alterações)
 - **Marcador:** `FIXME`
 - **Evidência:** `# FIXME: remover retry manual após estabilizar a suíte de testes.`
 - **Fonte da classificação:** heurística
@@ -29,8 +29,8 @@ Identificação de Dívida Técnica Autoadmitida com classificação e exposiç�
 ## 3. pricing.py:2
 
 - **Categoria:** documentação (alta)
-- **Prioridade heurística:** baixa (1/5)
-- **Exposição:** desconhecida (sem histórico alterações)
+- **Prioridade heurística:** média (2/5)
+- **Exposição:** média (2 alterações)
 - **Marcador:** `FIXME`
 - **Evidência:** `# FIXME: regra duplicada em outro serviço; documentar antes de alterar promoções.`
 - **Fonte da classificação:** heurística
@@ -40,8 +40,8 @@ Identificação de Dívida Técnica Autoadmitida com classificação e exposiç�
 ## 4. pricing.py:3
 
 - **Categoria:** implementação (baixa)
-- **Prioridade heurística:** baixa (1/5)
-- **Exposição:** desconhecida (sem histórico alterações)
+- **Prioridade heurística:** média (2/5)
+- **Exposição:** média (2 alterações)
 - **Marcador:** `TODO`
 - **Evidência:** `# TODO: mover a regra para o componente de domínio.`
 - **Fonte da classificação:** heurística
@@ -52,7 +52,7 @@ Identificação de Dívida Técnica Autoadmitida com classificação e exposiç�
 
 - **Categoria:** dependências (alta)
 - **Prioridade heurística:** baixa (1/5)
-- **Exposição:** desconhecida (sem histórico alterações)
+- **Exposição:** baixa (1 alterações)
 - **Marcador:** `TODO`
 - **Evidência:** `# TODO: atualizar biblioteca antiga depois da próxima janela de manutenção.`
 - **Fonte da classificação:** heurística

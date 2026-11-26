@@ -81,6 +81,30 @@ def classify_text(text: str) -> tuple[str, str]:
 
 def git_change_count(root: Path, relative_file: str) -> int | None:
     try:
+        # Primeiro tenta usar o repositório associado ao diretório corrente.
+        # Isso também evita problemas de encoding em caminhos Windows com acentos.
+        current_repo = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        if current_repo.returncode == 0:
+            current_dir = Path.cwd().resolve()
+            relative_root = Path(os.path.relpath(str(root.resolve()), str(current_dir)))
+            file_for_git = (relative_root / relative_file).as_posix()
+            result = subprocess.run(
+                ["git", "log", "--all", "--format=%H", "--", file_for_git],
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+            if result.returncode == 0 and result.stdout.strip():
+                commits = {line.strip() for line in result.stdout.splitlines() if line.strip()}
+                return len(commits)
+
         root_result = subprocess.run(
             ["git", "-C", str(root), "rev-parse", "--show-toplevel"],
             capture_output=True,
