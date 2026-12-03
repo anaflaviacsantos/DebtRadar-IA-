@@ -1,74 +1,68 @@
-# LegacyTech DebtRadar
+# DebtRadar IA
 
-Prova de conceito para a disciplina de Dívida Técnica e Evolução de Software.
+O DebtRadar IA é uma proposta de ferramenta para apoiar a identificação, classificação e priorização de **Dívida Técnica Autoadmitida** (Self-Admitted Technical Debt, ou SATD) em sistemas legados. A equipe pode usar as evidências encontradas para investigar limitações registradas por desenvolvedores e decidir quais itens merecem atenção.
 
-O DebtRadar identifica **Dívida Técnica Autoadmitida (SATD)** em comentários de um repositório, classifica cada ocorrência e cruza o resultado com a frequência de alteração do arquivo. A saída é um relatório de itens de dívida com evidências, categoria, exposição e prioridade heurística.
+Este projeto é uma prova de conceito desenvolvida para a disciplina de Dívida Técnica e Evolução de Software da PUC Minas. A interface atual usa regras heurísticas; a análise contextual e a priorização por inteligência artificial são evoluções planejadas.
 
-## O que a PoC faz
+## O que a versão atual faz
 
-1. Procura marcadores como `TODO`, `FIXME`, `HACK`, `WORKAROUND`, `DÍVIDA` e `TECHNICAL DEBT`.
-2. Classifica a ocorrência em uma categoria: implementação, testes, arquitetura, documentação, dependências ou infraestrutura.
-3. Consulta o histórico Git para estimar a exposição do arquivo.
-4. Gera um relatório JSON ou Markdown.
-5. Opcionalmente envia cada ocorrência para um modelo de IA, usando as mesmas categorias e mantendo a evidência original.
+1. Recebe o endereço de um repositório público do GitHub e cria uma cópia temporária.
+2. Procura marcadores como `TODO`, `FIXME`, `HACK`, `WORKAROUND` e `TECHNICAL DEBT` em arquivos reconhecidos.
+3. Sugere uma categoria por palavras-chave: testes, arquitetura, dependências, documentação, infraestrutura ou implementação.
+4. Consulta o histórico Git disponível para estimar a exposição do arquivo e calcula uma prioridade heurística.
+5. Apresenta um resumo, uma tabela com as evidências e relatórios para download em Markdown ou JSON.
 
-## Executar sem dependências externas
+A ferramenta identifica **possíveis** dívidas. A equipe deve conferir a evidência e o contexto antes de tomar uma decisão.
 
-Na pasta do projeto:
+## Requisitos
 
-```powershell
-python -m legacytech.cli analyze demo_repo --format markdown --output reports/demo.md
-```
+- Python 3
+- Git instalado e disponível no terminal
+- Acesso à internet para clonar repositórios públicos
 
-Também é possível analisar outro diretório:
+## Como executar no Windows
 
-```powershell
-python -m legacytech.cli analyze C:\caminho\para\repositorio --format json --output reports/resultado.json
-```
-
-O analisador funciona mesmo que o diretório não tenha histórico Git. Nesse caso, a exposição será marcada como `desconhecida`.
-
-## Usar classificação por IA
-
-Instale a dependência opcional:
+No PowerShell, na pasta do projeto, crie e ative um ambiente virtual:
 
 ```powershell
-pip install -r requirements-ai.txt
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-Configure a chave na sessão atual do PowerShell e execute:
+Instale a interface e inicie a aplicação:
 
 ```powershell
-$env:OPENAI_API_KEY = "sua-chave"
-python -m legacytech.cli analyze demo_repo --ai --format markdown --output reports/demo-ai.md
+python -m pip install -r requirements-ui.txt
+python -m streamlit run app.py
 ```
 
-O modelo não recebe o repositório inteiro: recebe apenas o comentário identificado e o contexto mínimo do arquivo. A recomendação deve ser validada por uma pessoa.
+No navegador, informe a URL de um repositório público, clique em **Analisar repositório** e consulte os resultados. Para interromper o servidor, pressione `Ctrl+C` no terminal.
 
-## Usar a interface web
+## Como interpretar os resultados
 
-Instale o requisito da interface:
+- **Arquivo e linha:** localização da ocorrência no repositório.
+- **Evidência:** trecho da linha que contém o marcador.
+- **Categoria:** sugestão baseada em palavras-chave. Sem uma correspondência específica, a categoria padrão é implementação.
+- **Exposição:** número de commits encontrados para o arquivo no histórico disponível: baixa para 0 ou 1, média para 2 a 4 e alta para 5 ou mais. Se a consulta falhar, aparece como desconhecida.
+- **Prioridade:** pontuação inicial de 1, 2 ou 3 conforme a exposição; a exposição desconhecida recebe 1 ponto. Soma-se 1 ponto para as categorias testes ou arquitetura e 1 ponto caso a evidência contenha termos como `payment`, `pagamento` ou `urgente`. O resultado é baixo com 1 ponto, médio com 2 ou 3, e alto com 4 ou 5.
 
-```powershell
-pip install -r requirements-ui.txt
-```
+Essas regras são aproximações de triagem: não medem diretamente o impacto no negócio, os juros ou o custo de tratamento.
 
-Inicie a aplicação:
+## Limitações
 
-```powershell
-streamlit run app.py
-```
+- A busca encontra linhas com marcadores, inclusive em documentação e outros textos; nem toda ocorrência é dívida técnica.
+- Dívidas que não usam os marcadores reconhecidos podem não ser encontradas.
+- A interface limita o clone aos 50 commits mais recentes; assim, a exposição não representa todo o histórico do projeto.
+- A exposição contabiliza mudanças no arquivo, não necessariamente mudanças no item de dívida.
+- A prioridade e a classificação precisam de revisão humana e podem conter falsos positivos ou classificações inadequadas.
+- A interface analisa repositórios públicos. O uso de repositórios privados não está implementado.
 
-O navegador abrirá uma tela para colar a URL de um repositório público do GitHub. Depois da análise, a interface mostra métricas, distribuição por categoria, tabela de itens e botões para baixar os relatórios em Markdown e JSON.
+## Evolução planejada com IA
 
-## Escopo e limitações
+A proposta é utilizar IA para interpretar o comentário e o contexto de código, explicar a classificação e sugerir prioridades com base em evidências disponíveis. Futuramente, a análise poderá incluir issues, criticidade informada pela equipe e estimativas de tratamento. A ferramenta deverá indicar informações ausentes e permitir que a equipe valide a recomendação.
 
-Esta PoC identifica dívida autoadmitida; ela não afirma detectar toda a dívida técnica existente. A classificação automática é uma hipótese baseada em palavras-chave e, opcionalmente, em IA. A exposição baseada no Git é um indicador de frequência, não uma medida completa de impacto ou criticidade.
+Essas funcionalidades contextuais e a **priorização por IA ainda não estão implementadas** na interface. O projeto mantém uma integração opcional de classificação por IA na linha de comando, separada da interface, que requer configuração e não é usada na demonstração padrão.
 
-## Relação com as referências da atividade
+## Inspirações
 
-- SATDBailiff, DebtViz e TagDebt inspiram a identificação de dívida autoadmitida.
-- VisminerTD inspira o uso do histórico do repositório.
-- AnaConDebt inspira a apresentação de exposição e prioridade para apoiar a triagem.
-
-O diferencial da proposta é combinar identificação, classificação e contexto de evolução em um único item de triagem, preservando a evidência que permite revisão humana.
+SATDBailiff, DebtViz e TagDebt inspiram a identificação de dívida autoadmitida; VisminerTD inspira a análise da evolução do repositório; e AnaConDebt inspira a discussão sobre exposição e priorização. A proposta combina essas ideias em um fluxo de triagem com evidências para revisão humana.
