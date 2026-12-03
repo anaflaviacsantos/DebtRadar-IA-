@@ -45,6 +45,22 @@ python -m legacytech.cli analyze demo_repo --ai --format markdown --output repor
 
 O modelo não recebe o repositório inteiro: recebe apenas o comentário identificado e o contexto mínimo do arquivo. A recomendação deve ser validada por uma pessoa.
 
+## Usar a interface web
+
+Instale o requisito da interface:
+
+```powershell
+pip install -r requirements-ui.txt
+```
+
+Inicie a aplicação:
+
+```powershell
+streamlit run app.py
+```
+
+O navegador abrirá uma tela para colar a URL de um repositório público do GitHub. Depois da análise, a interface mostra métricas, distribuição por categoria, tabela de itens e botões para baixar os relatórios em Markdown e JSON.
+
 ## Escopo e limitações
 
 Esta PoC identifica dívida autoadmitida; ela não afirma detectar toda a dívida técnica existente. A classificação automática é uma hipótese baseada em palavras-chave e, opcionalmente, em IA. A exposição baseada no Git é um indicador de frequência, não uma medida completa de impacto ou criticidade.
